@@ -1,0 +1,21 @@
+# Open-source compliance checks from the Schwarz Digits OSS Committee:
+# secret scan over the git history (Gitleaks), vulnerability scan (Trivy),
+# license analysis and SBOM (ORT) against the central rules in
+# SchwarzDigits/oss-compliance. See
+# https://github.com/SchwarzDigits/oss-compliance/blob/main/docs/onboarding.md
+name: Compliance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "05 21 * * 0" # weekly, Sunday 21:05 UTC; a unique minute per repository
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compliance:
+    uses: SchwarzDigits/oss-compliance/.github/workflows/full-check.yml@v1
